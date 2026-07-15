@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ScholarSync Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<div class="container">
+    <body>
+
+    <h1>ScholarSync Login</h1>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div>
+        <p class="message">{{ messages[-1] }}</p>
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Username:</label>
+        <br>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Password:</label>
+        <br>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit">
+            Login
+        </button>
+    </form>
+    <br>
+    <a href="/register">
+        Create New Account
+    </a>
+    </body>
+    </html>
+</div>

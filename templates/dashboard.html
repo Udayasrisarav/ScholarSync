@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>ScholarSync Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ScholarSync Dashboard</h1>
+
+    <h3>Welcome, {{ username }}</h3>
+
+    <div class="top-actions">
+
+        <a href="/add_student">
+            <button>➕ Add Student</button>
+        </a>
+
+        <a href="/logout" class="logout-btn">
+            🚪 Logout
+        </a>
+
+    </div>
+
+    <hr>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <p class="message">
+        {{ messages[-1] }}
+    </p>
+    {% endif %}
+    {% endwith %}
+
+    <h2>Student Records</h2>      <h3>Total Students: {{ student_count }}</h3>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student["id"] }}</td>
+            <td>{{ student["name"] }}</td>
+            <td>{{ student["age"] }}</td>
+            <td>{{ student["department"] }}</td>
+
+            <td>
+
+                <a href="/edit_student/{{ student['id'] }}"
+                   class="action-edit">
+                    ✏️ Edit
+                </a>
+
+                <a href="/delete_student/{{ student['id'] }}"
+                   class="action-delete"
+                   onclick="return confirm('Delete this student?')">
+                    🗑 Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+
+</html>
